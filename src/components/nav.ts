@@ -15,6 +15,7 @@ export const NAV: NavItem[] = [
   { to: '/practice', label: 'Practice', group: 'Train', primary: true },
   { to: '/course', label: 'Course', group: 'Train', primary: true },
   { to: '/study', label: 'Study', group: 'Train' },
+  { to: '/health', label: 'Health', group: 'Train', primary: true },
   { to: '/logs', label: 'Logbooks', group: 'Record', primary: true },
   { to: '/estimator', label: 'Estimator', group: 'Record', primary: true },
   { to: '/facts', label: 'Facts', group: 'Reference' },

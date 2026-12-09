@@ -14,6 +14,7 @@ import {
   superScore,
 } from '../lib/calc';
 import { blocksForDay } from '../content/routine';
+import { currentBlockIndex, dayKindOf, formatClock as clockOf, scheduleFor } from '../content/health';
 import { PHASE_LABEL } from '../content/milestones';
 import { Badge, Card, cx, PageHeader, ProgressBar, Stat } from '../components/ui';
 import { isStale } from '../components/SourceChip';
@@ -68,6 +69,8 @@ export default function Dashboard() {
   for (const p of practice ?? []) lastByDrill.set(p.drill, Math.round((p.correct / p.attempted) * 100));
   const staleCount = (facts ?? []).filter((f) => isStale(f, today)).length;
   const blocks = blocksForDay(weekday(today), settings.baseballSeason);
+  const daySchedule = scheduleFor(dayKindOf(now), settings.baseballSeason);
+  const nowBlock = daySchedule[currentBlockIndex(daySchedule, now.getHours() * 60 + now.getMinutes())];
   const doneKeys = new Set((routineToday ?? []).map((r) => r.blockKey));
   const isSaturday = weekday(today) === 6;
 
@@ -132,7 +135,21 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <Card title="Today" className="lg:col-span-4">
+        <Card title="Today" className="lg:col-span-4" actions={<CardLink to="/health">Health</CardLink>}>
+          {nowBlock && (
+            <Link
+              to="/health"
+              className="mb-3 block border-l-2 border-accent bg-panel2 px-3 py-2 text-sm"
+              data-testid="dashboard-now"
+            >
+              <span className="eyebrow block text-muted">Right now</span>
+              <span className="font-mono text-accent">
+                {clockOf(nowBlock.at).time}
+                {clockOf(nowBlock.at).ampm}
+              </span>{' '}
+              <span className="font-medium text-ink">{nowBlock.title}</span>
+            </Link>
+          )}
           <ul className="space-y-2">
             {blocks.map((b) => {
               const done = doneKeys.has(b.key);

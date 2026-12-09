@@ -12,9 +12,15 @@ const DET805 = 'https://afrotc.tamu.edu/';
 const YALE = 'https://afrotc.yalecollege.yale.edu/node/129';
 const AFROTC_INFO = 'https://afrotc.info/during-afrotc/rated-board-pilot-selection';
 
+/** Health guidelines were verified later than the first seed. */
+export const HEALTH_VERIFIED_ON = '2026-12-08';
+const HEALTH_REVERIFY = '2027-12-08';
+
 type Seed = Omit<Fact, 'verifiedOn' | 'reverifyBy' | 'confidence'> & {
   confidence: Confidence;
   short?: boolean;
+  /** Set when a fact was verified on a different day from SEED_VERIFIED_ON. */
+  verified?: { on: string; reverifyBy: string };
 };
 
 const seeds: Seed[] = [
@@ -414,6 +420,50 @@ const seeds: Seed[] = [
     sourceUrl: 'https://www.airandspaceforces.com/2026-budget-air-force-fighter-fleet/',
     confidence: 'secondary',
   },
+  /* ---------- Health ---------- */
+  {
+    id: 'health-sleep',
+    module: 'fitness',
+    statement:
+      'Teenagers 13 to 18 should sleep 8 to 10 hours per 24 hours on a regular basis to promote optimal health.',
+    sourceTitle: 'AASM consensus statement: Recommended Amount of Sleep for Pediatric Populations (2016)',
+    sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/27250809/',
+    confidence: 'secondary',
+    verified: { on: HEALTH_VERIFIED_ON, reverifyBy: HEALTH_REVERIFY },
+  },
+  {
+    id: 'health-activity',
+    module: 'fitness',
+    statement:
+      'Children and adolescents 6 to 17 should do 60 minutes or more of moderate-to-vigorous activity daily, including vigorous, muscle-strengthening and bone-strengthening activity on at least 3 days a week each.',
+    sourceTitle: 'Physical Activity Guidelines for Americans, 2nd edition (HHS, 2018)',
+    sourceUrl:
+      'https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/top-10-things-know',
+    confidence: 'official',
+    verified: { on: HEALTH_VERIFIED_ON, reverifyBy: HEALTH_REVERIFY },
+  },
+  {
+    id: 'health-plate',
+    module: 'fitness',
+    statement:
+      'USDA MyPlate: make half your plate fruits and vegetables, with grains and protein on the other half and dairy on the side.',
+    sourceTitle: 'Michigan State University Extension: MyPlate nutrition basics',
+    sourceUrl: 'https://www.canr.msu.edu/resources/myplate-nutrition-basics',
+    confidence: 'university',
+    caveat: 'Summary of USDA guidance. MyPlate.gov is the primary source.',
+    verified: { on: HEALTH_VERIFIED_ON, reverifyBy: HEALTH_REVERIFY },
+  },
+  {
+    id: 'health-energy-drinks',
+    module: 'fitness',
+    statement:
+      'The American Academy of Pediatrics says energy drinks should never be consumed by children or adolescents, and water, not sports drinks, should be their main source of hydration.',
+    sourceTitle: 'AAP clinical report: Sports Drinks and Energy Drinks for Children and Adolescents (2011)',
+    sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/21624882/',
+    confidence: 'secondary',
+    caveat: 'Published in 2011; no newer AAP version found.',
+    verified: { on: HEALTH_VERIFIED_ON, reverifyBy: HEALTH_REVERIFY },
+  },
   {
     id: 'f47-outlook',
     module: 'start',
@@ -426,10 +476,10 @@ const seeds: Seed[] = [
   },
 ];
 
-export const SEED_FACTS: Fact[] = seeds.map(({ short, ...f }) => ({
+export const SEED_FACTS: Fact[] = seeds.map(({ short, verified, ...f }) => ({
   ...f,
-  verifiedOn: SEED_VERIFIED_ON,
-  reverifyBy: short ? SHORT : LONG,
+  verifiedOn: verified?.on ?? SEED_VERIFIED_ON,
+  reverifyBy: verified?.reverifyBy ?? (short ? SHORT : LONG),
 }));
 
 /** How far to push `reverifyBy` when a fact is marked re-verified today. */

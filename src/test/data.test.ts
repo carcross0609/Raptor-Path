@@ -35,8 +35,8 @@ describe('seeding', () => {
   it('every seeded fact has a source URL, verified date and re-verify date', () => {
     for (const f of SEED_FACTS) {
       expect(f.sourceUrl).toMatch(/^https:\/\//);
-      expect(f.verifiedOn).toBe('2026-12-05');
-      expect(['2027-06-05', '2027-12-05']).toContain(f.reverifyBy);
+      expect(['2026-12-05', '2026-12-08']).toContain(f.verifiedOn);
+      expect(['2027-06-05', '2027-12-05', '2027-12-08']).toContain(f.reverifyBy);
     }
   });
 

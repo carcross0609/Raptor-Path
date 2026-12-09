@@ -15,6 +15,7 @@ const Course = lazy(() => import('./pages/Course'));
 const Facts = lazy(() => import('./pages/Facts'));
 const Medical = lazy(() => import('./pages/Medical'));
 const Study = lazy(() => import('./pages/Study'));
+const Health = lazy(() => import('./pages/Health'));
 const Review = lazy(() => import('./pages/Review'));
 const SettingsPage = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -66,6 +67,7 @@ export default function App() {
                 <Route path="/facts" element={<Facts />} />
                 <Route path="/medical" element={<Medical />} />
                 <Route path="/study" element={<Study />} />
+                <Route path="/health" element={<Health />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<NotFound />} />
